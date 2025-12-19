@@ -1,0 +1,9 @@
+const mongoose = require('mongoose');
+
+const UserSchema = new mongoose.Schema({
+    phoneNumber: { type: String, required: true, unique: true },
+    otp: { type: String },
+    otpExpires: { type: Date }
+});
+
+module.exports = mongoose.model('User', UserSchema);
